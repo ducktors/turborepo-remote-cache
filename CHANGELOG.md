@@ -1,3 +1,10 @@
+## [3.0.5](https://github.com/ducktors/turborepo-remote-cache/compare/v3.0.4...v3.0.5) (2026-12-05)
+
+
+### Bug Fixes
+
+* **docker:** bump node from 24.22.3-alpine to 24.23.0-alpine ([ea12d54](https://github.com/ducktors/turborepo-remote-cache/commit/ea12d54928f98dedcb688891e783ebf00181e406))
+
 ## [3.0.4](https://github.com/ducktors/turborepo-remote-cache/compare/v3.0.3...v3.0.4) (2026-11-25)
 
 
