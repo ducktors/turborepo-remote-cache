@@ -5,6 +5,7 @@ import {
   artifactsEvents,
   cleanCache,
   getArtifact,
+  getHealth,
   getStatus,
   headArtifact,
   putArtifact,
@@ -77,16 +78,12 @@ async function turboRemoteCache(
       i.route(putArtifact)
       i.route(artifactsEvents)
       i.route(cleanCache)
-    },
-    { prefix: `/${apiVersion}` },
-  )
-
-  await instance.register(
-    async (i) => {
       i.route(getStatus)
     },
     { prefix: `/${apiVersion}` },
   )
+
+  instance.route(getHealth)
 }
 
 export default turboRemoteCache

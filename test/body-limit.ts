@@ -273,7 +273,7 @@ test('BODY_LIMIT wiring', async (t) => {
       assert.equal(put.statusCode, 200)
       assert.notEqual(put.headers.connection, 'close')
 
-      connection.write(requestHead('GET', '/v8/artifacts/status', []))
+      connection.write(requestHead('GET', '/health', []))
       const status = await within(
         connection.nextResponse(),
         2000,
