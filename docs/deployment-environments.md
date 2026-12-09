@@ -13,6 +13,7 @@ has_toc: false
 - [Deploy on Vercel](#deploy-on-vercel)
 - [Deploy on AWS Lambda](#deploy-on-aws-lambda)
 - [Deploy on GCP Cloud Run](#deploy-on-gcp-cloud-run)
+- [Deploy on Prisma Compute](#deploy-on-prisma-compute)
 - [Remoteless with npx](#deploy-remoteless-with-npx)
 
 ## Deploy on DigitalOcean
@@ -56,6 +57,12 @@ This server can be deployed as an AWS Lambda Function. See this
 
 ## Deploy on GCP Cloud Run
 To deploy on Google Cloud as a Cloud Run service, refer to this [guide](https://ducktors.github.io/turborepo-remote-cache/running-in-cloud-run).
+
+## Deploy on Prisma Compute
+This server can be deployed to [Prisma Compute](https://www.prisma.io/compute) with the artifacts stored in a Prisma Storage bucket. See this
+[guide](https://ducktors.github.io/turborepo-remote-cache/running-in-prisma-compute) on deployment steps.
+
+__Note: Local storage isn't supported for this deployment method.__
 
 ## Deploy "remoteless" with npx
 If you have Node.js installed, you can run the server simply by typing
