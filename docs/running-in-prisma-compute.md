@@ -48,6 +48,11 @@ npm install -D prisma
 Compute runs one self-contained file, so the `build` script bundles the server
 and its dependencies into `dist/server.mjs`.
 
+`prisma` currently installs a release candidate of Prisma ORM 8, and the
+Composer packages are still 0.x, so their APIs can change between releases. To
+keep the setup reproducible, add `--save-exact` to the `npm install` commands
+above so `package.json` records the exact versions you tested.
+
 ### Service declaration
 
 `src/service.ts` names the service, declares that it needs a bucket and a secret
