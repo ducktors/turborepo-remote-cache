@@ -1,6 +1,6 @@
 ARG PNPM_VERSION=10.33.0
 
-FROM node:24.23.0-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS build
+FROM node:24.24.0-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS build
 ARG PNPM_VERSION
 ENV HOME=/opt/app
 ENV CI=true
@@ -22,7 +22,7 @@ RUN rm -rf node_modules && \
     pnpm install --prod --frozen-lockfile --ignore-scripts && \
     rm -rf .pnpm-store
 
-FROM node:24.23.0-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+FROM node:24.24.0-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
 RUN apk update && \
     apk upgrade --no-cache && \
     apk add --no-cache tini && \
