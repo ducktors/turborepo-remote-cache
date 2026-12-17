@@ -9,6 +9,7 @@ has_toc: false
 # Deployment Environments
 
 - [Deploy on DigitalOcean](#deploy-on-digitalocean)
+- [Deploy on ZopDay](#deploy-on-zopday)
 - [Deploy on Docker](#deploy-on-docker)
 - [Deploy on Vercel](#deploy-on-vercel)
 - [Deploy on AWS Lambda](#deploy-on-aws-lambda)
@@ -21,6 +22,13 @@ The server can be easily deployed on DigitalOcean App Services.
 __Note: Local storage isn't supported for this deployment method.__
 
 [![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/ducktors/turborepo-remote-cache/tree/main)
+
+## Deploy on ZopDay
+The server can be deployed with ZopDay from the official Docker image, either on ZopCloud (fully managed) or into your own AWS, GCP or Azure account.
+
+__Note: Set `TURBO_TOKEN` in the service's environment variables after the first deploy. Local storage is used by default; set `STORAGE_PROVIDER` to use S3, Google Cloud Storage or Azure Blob Storage instead.__
+
+[![Deploy to ZopDay](https://zop.dev/deploytozopday-inkhard.svg)](https://zop.dev/zopday/app/deploy?image=ghcr.io/ducktors/turborepo-remote-cache:latest&port=3000&name=turborepo-remote-cache&utm_source=github&utm_medium=one_click&utm_content=turborepo-remote-cache)
 
 ## Deploy on Docker
 You can find the image on the [dockerhub](https://hub.docker.com/r/ducktors/turborepo-remote-cache).
