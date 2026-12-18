@@ -484,6 +484,15 @@
       "contributions": [
         "tool"
       ]
+    },
+    {
+      "login": "ankur-arch",
+      "name": "Ankur Datta",
+      "avatar_url": "https://avatars.githubusercontent.com/u/64993082?v=4",
+      "profile": "https://github.com/ankur-arch",
+      "contributions": [
+        "doc"
+      ]
     }
   ],
   "contributorsPerLine": 7,
