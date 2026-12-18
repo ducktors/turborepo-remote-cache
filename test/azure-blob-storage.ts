@@ -1,6 +1,6 @@
 import assert from 'node:assert'
 import crypto from 'node:crypto'
-import { Readable, Transform, pipeline as pipelineCallback } from 'node:stream'
+import { pipeline as pipelineCallback, Readable, Transform } from 'node:stream'
 import { afterEach, mock, test } from 'node:test'
 import { promisify } from 'node:util'
 import { BlobServiceClient } from '@azure/storage-blob'
@@ -40,7 +40,7 @@ test('Azure Blob Storage', async (t) => {
             : Promise.resolve(true),
         download: () => {
           const readable = new Readable({
-            read(size) {
+            read(_size) {
               this.push('test cache data')
               this.push(null)
             },

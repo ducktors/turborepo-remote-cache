@@ -1,11 +1,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 
 type Cause =
-  | 'input_aborted'
-  | 'response_closed'
-  | 'deadline'
-  | 'shutdown'
-  | 'storage'
+  'input_aborted' | 'response_closed' | 'deadline' | 'shutdown' | 'storage'
 type UploadWork = {
   signal: AbortSignal
   join: (tasks: Promise<void>[]) => Promise<void>

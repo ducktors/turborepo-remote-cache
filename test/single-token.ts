@@ -13,7 +13,7 @@ const testEnv = {
 }
 Object.assign(process.env, testEnv)
 
-test('should return array with one token', async (t) => {
+test('should return array with one token', async (_t) => {
   const { createApp } = await import('../src/app.js')
   const app = createApp({ logger: false })
   await app.ready()

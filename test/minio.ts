@@ -40,7 +40,7 @@ describe('Minio', async () => {
     S3_ENDPOINT: `http://localhost:${address.port}`,
   })
 
-  after((ctx, done) => {
+  after((_ctx, done) => {
     server.close(done)
   })
 

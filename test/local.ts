@@ -2,8 +2,7 @@ import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { join as pathJoin } from 'node:path'
+import { join, join as pathJoin } from 'node:path'
 import { test } from 'node:test'
 
 const packageJson = JSON.parse(

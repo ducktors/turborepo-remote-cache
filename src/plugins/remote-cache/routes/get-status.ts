@@ -1,10 +1,10 @@
-import type { Server } from 'http'
+import type { Server } from 'node:http'
 import type {
   RawReplyDefaultExpression,
   RawRequestDefaultExpression,
   RouteOptions,
 } from 'fastify'
-import { type Params, type Querystring } from './schema.js'
+import type { Params, Querystring } from './schema.js'
 import { statusRouteSchema } from './status-schema.js'
 
 export const getStatus: RouteOptions<
@@ -21,7 +21,7 @@ export const getStatus: RouteOptions<
   schema: statusRouteSchema,
   logLevel: process.env.ENABLE_STATUS_LOG === 'true' ? 'info' : 'silent',
   authorization: 'read',
-  async handler(req, reply) {
+  async handler(_req, reply) {
     reply.send({
       status: 'enabled',
       version:

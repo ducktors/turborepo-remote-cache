@@ -5,6 +5,8 @@ onlyBuiltDependencies:
 
 overrides:
   '@smithy/config-resolver@<4.4.0': '>=4.4.0'
+  cross-spawn@<6.0.10: '>=6.0.10 <7'
+  cross-spawn@>=7.0.0 <7.1.2: '>=7.1.2 <8'
   es-toolkit@<1.53.1: '>=1.53.1'
   fast-uri@<3.1.2: '>=3.1.2 <4'
   fast-xml-parser@<4.1.2: '>=4.1.2'

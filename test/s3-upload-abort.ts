@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import http from 'node:http'
 import type { AddressInfo } from 'node:net'
-import { Readable, Transform, pipeline as pipelineCallback } from 'node:stream'
+import { pipeline as pipelineCallback, Readable, Transform } from 'node:stream'
 import { after, describe, test } from 'node:test'
 import { promisify } from 'node:util'
 

@@ -1,7 +1,7 @@
 import nativeFs from 'node:fs'
 import fsPromises from 'node:fs/promises'
-import { tmpdir } from 'os'
-import { dirname, join, normalize } from 'path'
+import { tmpdir } from 'node:os'
+import { dirname, join, normalize } from 'node:path'
 import fs from 'fs-blob-store'
 import type { StorageProvider } from './index.js'
 
