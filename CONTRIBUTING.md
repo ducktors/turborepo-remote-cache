@@ -23,6 +23,10 @@
 
    `pnpm dev`
 
+### Using a dev container
+
+If you use VS Code, you can skip steps 3 to 5: open the repository and choose **Reopen in Container**. The dev container installs the dependencies, creates a minimal `.env` (local storage, token `changeme`) and installs the Biome extension, which formats on save. Then run `pnpm dev`.
+
 ## Development Workflow
 
 1. Create a new branch for your feature or bug fix.
