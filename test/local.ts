@@ -1,14 +1,8 @@
 import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
-import { readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { join as pathJoin } from 'node:path'
 import { test } from 'node:test'
-
-const packageJson = JSON.parse(
-  readFileSync(pathJoin(process.cwd(), 'package.json'), 'utf8'),
-)
 
 const testEnv = {
   NODE_ENV: 'test',
@@ -212,25 +206,44 @@ test('local storage', async (t) => {
         },
       })
       assert.equal(response.statusCode, 200)
-      assert.deepEqual(response.json(), {
-        status: 'enabled',
-        version: packageJson.version,
-      })
+      assert.deepEqual(response.json(), { status: 'enabled' })
     },
   )
 
   await t.test(
-    'should return 200 when GET artifacts/status is called without auth header',
+    'should reject GET artifacts/status without an auth header',
     async () => {
       const response = await app.inject({
         method: 'GET',
         url: '/v8/artifacts/status',
       })
-      assert.equal(response.statusCode, 200)
-      assert.deepEqual(response.json(), {
-        status: 'enabled',
-        version: packageJson.version,
+      assert.equal(response.statusCode, 400)
+    },
+  )
+
+  await t.test(
+    'should reject GET artifacts/status with an invalid token',
+    async () => {
+      const response = await app.inject({
+        method: 'GET',
+        url: '/v8/artifacts/status',
+        headers: {
+          authorization: 'Bearer not-the-token',
+        },
       })
+      assert.equal(response.statusCode, 401)
+    },
+  )
+
+  await t.test(
+    'should return 200 when GET /health is called without auth header',
+    async () => {
+      const response = await app.inject({
+        method: 'GET',
+        url: '/health',
+      })
+      assert.equal(response.statusCode, 200)
+      assert.deepEqual(response.json(), { status: 'ok' })
     },
   )
 })

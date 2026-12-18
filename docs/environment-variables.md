@@ -24,7 +24,7 @@ nav_order: 2
 | `JWT_WRITE_ROLES` | string | optional | | If specified, one of the roles listed here must be present in order to write to the cache. You can specify multiple options with a comma-delimited string of roles. If you also set `JWT_WRITE_SCOPES`, the token must have one of the write scopes and one of the write roles. |
 | `JWT_TEAM_CLAIM` | string | optional | | The name of the JWT claim that lists the teams that a token can use. It has an effect only with `AUTH_MODE=jwt`. If set, the server rejects with `403 Forbidden` a request for a team that is not in the claim. If not set or empty, each valid token can read and write the cache of all teams. See [Team isolation](#team-isolation). |
 | `LOG_LEVEL` | string | optional | `'info'` | Possibile values are [one of these](https://github.com/ducktors/turborepo-remote-cache/blob/main/src/logger.ts#L3) |
-| `ENABLE_STATUS_LOG` | boolean | optional | `'true'` | Enable/Disable logging for the status endpoint |
+| `ENABLE_STATUS_LOG` | boolean | optional | `'true'` | Enable/Disable logging for the status (`/v8/artifacts/status`) and health (`/health`) endpoints |
 | `LOG_MODE` | string | optional | `stdout` | Setting it to 'file' enables writing logs to file |
 | `LOG_FILE` | string | optional | `server.log` | Path and file name where save .log file (e.g. /path/to/my/file.log) |
 | `STORAGE_PROVIDER` | string | optional | `local` | Possible values are `local`, `s3`, `google-cloud-storage` or `azure-blob-storage`. Use this var to choose the storage provider. |
