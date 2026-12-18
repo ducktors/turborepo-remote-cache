@@ -68,7 +68,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "@commitlint/cli": "^21.3.0",
-    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/config-conventional": "^20.5.3",
     "@commitlint/prompt": "^21.3.0",
     "@ducktors/tsconfig": "^1.0.0",
     "@semantic-release/changelog": "^6.0.3",
