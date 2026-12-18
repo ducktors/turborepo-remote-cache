@@ -1,7 +1,9 @@
 import net from 'node:net'
 
+const ONE_MB = 1024 * 1024
+
 /**
- * Sends a chunked (no `content-length`) PUT of `megabytes` MB and resolves
+ * Sends a chunked (no `content-length`) PUT of `bytes` bytes and resolves
  * with the response status code.
  *
  * Written on a raw socket rather than `http.request` on purpose. The server
@@ -11,11 +13,16 @@ import net from 'node:net'
  * socket errors, making the assertion race the upload. Reading the raw
  * response bytes ourselves means the status line is captured whenever it
  * arrives, regardless of how the write side ends.
+ *
+ * Callers should send only a little more than the server's `BODY_LIMIT`.
+ * Sending a much larger body leaves the client with pending writes when the
+ * server closes the socket, and the resulting reset can discard the response
+ * before this process reads it.
  */
 export function putChunked(
   port: number,
   path: string,
-  megabytes: number,
+  bytes: number,
   timeoutMs = 15000,
 ): Promise<number> {
   return new Promise<number>((resolve, reject) => {
@@ -62,21 +69,23 @@ export function putChunked(
       ].join('\r\n'),
     )
 
-    const chunk = Buffer.alloc(1024 * 1024, 1)
-    const header = Buffer.from(`${chunk.length.toString(16)}\r\n`, 'latin1')
+    const chunk = Buffer.alloc(ONE_MB, 1)
     const trailer = Buffer.from('\r\n', 'latin1')
-    let written = 0
+    let remaining = bytes
     const writeNext = () => {
       if (settled) {
         return
       }
-      if (written >= megabytes) {
+      if (remaining <= 0) {
         socket.write('0\r\n\r\n')
         return
       }
-      written += 1
-      socket.write(Buffer.concat([header, chunk, trailer]), () =>
-        setImmediate(writeNext),
+      const size = Math.min(remaining, ONE_MB)
+      remaining -= size
+      const header = Buffer.from(`${size.toString(16)}\r\n`, 'latin1')
+      socket.write(
+        Buffer.concat([header, chunk.subarray(0, size), trailer]),
+        () => setImmediate(writeNext),
       )
     }
     writeNext()
