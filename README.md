@@ -9,8 +9,8 @@
 [![All Contributors](https://img.shields.io/badge/all_contributors-53-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
-This project is an open-source implementation of the [Turborepo custom remote cache server](https://turbo.build/repo/docs/core-concepts/remote-caching#self-hosting). If Vercel's official cache server isn't a viable option, this server is an alternative for self-hosted deployments.
-It supports several storage providers and deploys environments. Moreover, the project provides **"deploy to "** buttons for one-click deployments whenever possible.
+This project is an open-source implementation of the [Turborepo custom remote cache server](https://turborepo.dev/docs/core-concepts/remote-caching#self-hosting). If you cannot use the official Vercel cache server, you can host this server yourself.
+It supports several storage providers and deployment environments. When possible, the project also gives **"Deploy to"** buttons for one-click deployments.
 
 <p>This project is proudly supported by:</p>
 <p>
@@ -52,7 +52,7 @@ It supports several storage providers and deploys environments. Moreover, the pr
 
    `cp .env.example .env`
 
-5. Put your env vars to the `env` file. See [Environment variables](https://ducktors.github.io/turborepo-remote-cache/environment-variables) section for more details.
+5. Add your environment variables to the `.env` file. See [Environment variables](https://ducktors.github.io/turborepo-remote-cache/environment-variables) section for more details.
 
 6. Run the project in development mode
 
@@ -77,7 +77,7 @@ fix: fix a bug ---> 1.0.x
   <tbody>
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://maksim.dev"><img src="https://avatars.githubusercontent.com/u/1620916?v=4&size=100" width="100px" height="100px" alt="Maksim Sinik"/><br /><sub><b>Maksim Sinik</b></sub></a><br /><a href="https://github.com/ducktors/turborepo-remote-cache/commits?author=fox1t" title="Code">💻</a> <a href="https://github.com/ducktors/turborepo-remote-cache/commits?author=fox1t" title="Tests">⚠️</a> <a href="#ideas-fox1t" title="Ideas, Planning, & Feedback">🤔</a> <a href="#maintenance-fox1t" title="Maintenance">🚧</a> <a href="#mentoring-fox1t" title="Mentoring">🧑‍🏫</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="http://matteovivona.it"><img src="https://avatars.githubusercontent.com/u/6388707?v=4&size=100" width="100px" height="100px" alt="Matteo Vivona"/><br /><sub><b>Matteo Vivona</b></sub></a><br /><a href="#infra-matteovivona" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="#security-matteovivona" title="Security">🛡️</a> <a href="https://github.com/ducktors/turborepo-remote-cache/commits?author=matteovivona" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="http://matteovivona.it"><img src="https://avatars.githubusercontent.com/u/6388707?v=4&size=100" width="100px" height="100px" alt="Matteo Vivona"/><br /><sub><b>Matteo Vivona</b></sub></a><br /><a href="#infra-matteovivona" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="#security-matteovivona" title="Security">🛡️</a> <a href="https://github.com/ducktors/turborepo-remote-cache/commits?author=matteovivona" title="Documentation">📖</a> <a href="#tool-matteovivona" title="Tools">🔧</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/dlehmhus"><img src="https://avatars.githubusercontent.com/u/27899554?v=4&size=100" width="100px" height="100px" alt="Dario Lehmhus"/><br /><sub><b>Dario Lehmhus</b></sub></a><br /><a href="https://github.com/ducktors/turborepo-remote-cache/commits?author=dlehmhus" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/lodmfjord"><img src="https://avatars.githubusercontent.com/u/5091589?v=4&size=100" width="100px" height="100px" alt="lommi"/><br /><sub><b>lommi</b></sub></a><br /><a href="https://github.com/ducktors/turborepo-remote-cache/commits?author=lodmfjord" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://www.brianmuenzenmeyer.com"><img src="https://avatars.githubusercontent.com/u/298435?v=4&size=100" width="100px" height="100px" alt="Brian Muenzenmeyer"/><br /><sub><b>Brian Muenzenmeyer</b></sub></a><br /><a href="https://github.com/ducktors/turborepo-remote-cache/commits?author=bmuenzenmeyer" title="Documentation">📖</a></td>
@@ -146,13 +146,6 @@ fix: fix a bug ---> 1.0.x
     </tr>
   </tbody>
 </table>
-
-<!-- markdownlint-restore -->
-<!-- prettier-ignore-end -->
-
-<!-- ALL-CONTRIBUTORS-LIST:END -->
-<!-- prettier-ignore-start -->
-<!-- markdownlint-disable -->
 
 <!-- markdownlint-restore -->
 <!-- prettier-ignore-end -->

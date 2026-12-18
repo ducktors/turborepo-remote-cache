@@ -27,7 +27,8 @@
       "contributions": [
         "infra",
         "security",
-        "doc"
+        "doc",
+        "tool"
       ]
     },
     {

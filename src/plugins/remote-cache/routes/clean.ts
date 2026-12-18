@@ -1,4 +1,4 @@
-import type { Server } from 'http'
+import type { Server } from 'node:http'
 import { badRequest, forbidden } from '@hapi/boom'
 import type {
   RawReplyDefaultExpression,
@@ -6,9 +6,9 @@ import type {
   RouteOptions,
 } from 'fastify'
 import {
+  cleanRouteSchema,
   DEFAULT_OLDER_THAN_DAYS,
   type Querystring,
-  cleanRouteSchema,
 } from './clean-schema.js'
 import { assertSafePathSegment, getTeamFromQuery } from './utils.js'
 

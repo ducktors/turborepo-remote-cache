@@ -1,3 +1,4 @@
+import type { Stats } from 'node:fs'
 import { readdir, stat, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
 
@@ -30,7 +31,7 @@ export async function cleanStaleLocalArtifacts(
 
   for (const entry of entries) {
     const filePath = join(teamPath, entry)
-    let fileStats
+    let fileStats: Stats
     try {
       fileStats = await stat(filePath)
     } catch (err) {

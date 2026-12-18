@@ -1,5 +1,5 @@
 import { Boom, forbidden, isBoom, unauthorized } from '@hapi/boom'
-import { FastifyRequest } from 'fastify'
+import type { FastifyRequest } from 'fastify'
 import { fastifyJwtJwks } from 'fastify-jwt-jwks'
 import fp from 'fastify-plugin'
 import type { Querystring } from '../routes/schema.js'
@@ -125,7 +125,11 @@ export default fp(async (fastify) => {
   })
 
   fastify.setErrorHandler(
-    async (error: Error & { code?: string; statusCode?: number }, req, res) => {
+    async (
+      error: Error & { code?: string; statusCode?: number },
+      req,
+      _res,
+    ) => {
       if (isBoom(error)) {
         throw error
       }

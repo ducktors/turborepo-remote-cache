@@ -1,6 +1,6 @@
-import { PassThrough, Readable, Writable, pipeline } from 'node:stream'
+import { PassThrough, pipeline, type Readable, Writable } from 'node:stream'
 import { BlobServiceClient } from '@azure/storage-blob'
-import { StorageProvider } from './index.js'
+import type { StorageProvider } from './index.js'
 
 export interface AzureBlobStorageOptions {
   containerName: string

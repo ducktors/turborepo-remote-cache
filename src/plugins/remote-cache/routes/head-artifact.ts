@@ -1,4 +1,4 @@
-import type { Server } from 'http'
+import type { Server } from 'node:http'
 import { badRequest } from '@hapi/boom'
 import type {
   RawReplyDefaultExpression,
@@ -7,9 +7,9 @@ import type {
 } from 'fastify'
 import { ArtifactNotFoundError } from '../storage/index.js'
 import {
+  artifactsRouteSchema,
   type Params,
   type Querystring,
-  artifactsRouteSchema,
 } from './schema.js'
 import {
   assertSafePathSegment,
