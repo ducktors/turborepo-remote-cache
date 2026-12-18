@@ -1,3 +1,10 @@
+## [3.0.7](https://github.com/ducktors/turborepo-remote-cache/compare/v3.0.6...v3.0.7) (2026-12-18)
+
+
+### Bug Fixes
+
+* **ci:** keep config-conventional at 20.x for commitlint action ([b29d429](https://github.com/ducktors/turborepo-remote-cache/commit/b29d4293f0c7a9fe163d52e982ab56c9e462d1fe))
+
 ## [3.0.6](https://github.com/ducktors/turborepo-remote-cache/compare/v3.0.5...v3.0.6) (2026-12-18)
 
 
