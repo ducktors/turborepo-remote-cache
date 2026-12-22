@@ -1,12 +1,12 @@
 import * as fs from 'node:fs'
 import { isBoom } from '@hapi/boom'
 import Fastify, {
-  FastifyError,
-  FastifyInstance,
-  FastifyServerOptions,
+  type FastifyError,
+  type FastifyInstance,
+  type FastifyServerOptions,
 } from 'fastify'
 import hyperid from 'hyperid'
-import { Config, env } from './env.js'
+import { type Config, env } from './env.js'
 import { logger } from './logger.js'
 import config from './plugins/config.js'
 import remoteCache from './plugins/remote-cache/index.js'
@@ -60,7 +60,7 @@ export function createApp(
 
   app.get('/favicon.ico', {
     logLevel: 'silent',
-    handler: (request, reply) => {
+    handler: (_request, reply) => {
       reply.code(204).send()
     },
   })

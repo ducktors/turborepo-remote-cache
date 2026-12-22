@@ -27,7 +27,8 @@
       "contributions": [
         "infra",
         "security",
-        "doc"
+        "doc",
+        "tool"
       ]
     },
     {
@@ -473,6 +474,24 @@
       "profile": "https://dollman.org",
       "contributions": [
         "code"
+      ]
+    },
+    {
+      "login": "dharshinipalani",
+      "name": "Dharshini",
+      "avatar_url": "https://avatars.githubusercontent.com/u/123818001?v=4",
+      "profile": "https://github.com/dharshinipalani",
+      "contributions": [
+        "tool"
+      ]
+    },
+    {
+      "login": "ankur-arch",
+      "name": "Ankur Datta",
+      "avatar_url": "https://avatars.githubusercontent.com/u/64993082?v=4",
+      "profile": "https://github.com/ankur-arch",
+      "contributions": [
+        "doc"
       ]
     }
   ],

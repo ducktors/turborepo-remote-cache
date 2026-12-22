@@ -1,3 +1,24 @@
+## [3.0.7](https://github.com/ducktors/turborepo-remote-cache/compare/v3.0.6...v3.0.7) (2026-12-18)
+
+
+### Bug Fixes
+
+* **ci:** keep config-conventional at 20.x for commitlint action ([b29d429](https://github.com/ducktors/turborepo-remote-cache/commit/b29d4293f0c7a9fe163d52e982ab56c9e462d1fe))
+
+## [3.0.6](https://github.com/ducktors/turborepo-remote-cache/compare/v3.0.5...v3.0.6) (2026-12-18)
+
+
+### Bug Fixes
+
+* **docker:** bump node from 24.23.0-alpine to 24.24.0-alpine ([af4e7a2](https://github.com/ducktors/turborepo-remote-cache/commit/af4e7a2d45ba499b9e293efaf3e5969bb6555e83))
+
+## [3.0.5](https://github.com/ducktors/turborepo-remote-cache/compare/v3.0.4...v3.0.5) (2026-12-05)
+
+
+### Bug Fixes
+
+* **docker:** bump node from 24.22.3-alpine to 24.23.0-alpine ([ea12d54](https://github.com/ducktors/turborepo-remote-cache/commit/ea12d54928f98dedcb688891e783ebf00181e406))
+
 ## [3.0.4](https://github.com/ducktors/turborepo-remote-cache/compare/v3.0.3...v3.0.4) (2026-11-25)
 
 

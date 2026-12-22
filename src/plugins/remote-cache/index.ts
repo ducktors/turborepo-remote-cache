@@ -1,5 +1,5 @@
-import { FastifyInstance } from 'fastify'
-import { STORAGE_PROVIDERS, resolveBodyLimit } from '../../env.js'
+import type { FastifyInstance } from 'fastify'
+import { resolveBodyLimit, STORAGE_PROVIDERS } from '../../env.js'
 import auth from './auth/index.js'
 import {
   artifactsEvents,
@@ -71,7 +71,7 @@ async function turboRemoteCache(
   }
 
   instance.register(
-    async function (i) {
+    async (i) => {
       await i.register(auth)
       i.route(getArtifact)
       i.route(headArtifact)

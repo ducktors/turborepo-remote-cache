@@ -1,4 +1,4 @@
-import type { Server } from 'http'
+import type { Server } from 'node:http'
 import type { Readable } from 'node:stream'
 import {
   badRequest,
@@ -14,10 +14,10 @@ import type {
 } from 'fastify'
 import { resolveBodyLimit } from '../../../env.js'
 import {
+  artifactsRouteSchemaWithHeaders,
   type Headers,
   type Params,
   type Querystring,
-  artifactsRouteSchemaWithHeaders,
 } from './schema.js'
 import { assertSafePathSegment, getTeamFromQuery } from './utils.js'
 

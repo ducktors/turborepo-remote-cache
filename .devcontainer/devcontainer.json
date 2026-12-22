@@ -1,0 +1,22 @@
+{
+  "name": "turborepo-remote-cache",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:24-bookworm",
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "forwardPorts": [3000, 9229],
+  "portsAttributes": {
+    "3000": { "label": "Remote cache server" },
+    "9229": { "label": "Node inspector" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["biomejs.biome"],
+      "settings": {
+        "editor.defaultFormatter": "biomejs.biome",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.organizeImports.biome": "explicit"
+        }
+      }
+    }
+  }
+}

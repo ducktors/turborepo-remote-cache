@@ -26,7 +26,7 @@ Object.assign(process.env, testEnv)
 
 // Only start the valid mock. Since msw 2.13.4, starting a second mock stops
 // the first one from intercepting requests. invalidJwksMock only signs tokens.
-let stopJwks
+let stopJwks: ReturnType<typeof jwksMock.start> | undefined
 before(() => {
   stopJwks = jwksMock.start()
 })

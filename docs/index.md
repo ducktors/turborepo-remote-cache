@@ -6,9 +6,9 @@ nav_order: 1
 
 # Turborepo Remote Cache
 
-This project is an open-source implementation of the [Turborepo custom remote cache server](https://turbo.build/repo/docs/core-concepts/remote-caching#self-hosting).
-If Vercel's official cache server isn't a viable option, this server is an alternative for self-hosted deployments.
-It supports several storage providers and deploys environments. Moreover, the project provides **"deploy to "** buttons for one-click deployments whenever possible.
+This project is an open-source implementation of the [Turborepo custom remote cache server](https://turborepo.dev/docs/core-concepts/remote-caching#self-hosting).
+If you cannot use the official Vercel cache server, you can host this server yourself.
+It supports several storage providers and deployment environments. When possible, the project also gives **"Deploy to"** buttons for one-click deployments.
 
 <p>This project is supported by:</p>
 <p>

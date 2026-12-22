@@ -1,12 +1,12 @@
-import { PassThrough, Readable, Writable, pipeline } from 'node:stream'
+import { PassThrough, pipeline, Readable, Writable } from 'node:stream'
 import {
   GetObjectCommand,
   HeadObjectCommand,
   S3Client,
-  S3ClientConfig,
+  type S3ClientConfig,
 } from '@aws-sdk/client-s3'
 import { Upload } from '@aws-sdk/lib-storage'
-import { StorageProvider } from './index.js'
+import type { StorageProvider } from './index.js'
 
 export interface S3Options {
   accessKey?: string

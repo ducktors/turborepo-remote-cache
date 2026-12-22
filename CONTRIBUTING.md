@@ -17,11 +17,15 @@
 
    `cp .env.example .env`
 
-5. Put your env vars to the `env` file. See [Environment variables](https://ducktors.github.io/turborepo-remote-cache/environment-variables) section for more details.
+5. Add your environment variables to the `.env` file. See [Environment variables](https://ducktors.github.io/turborepo-remote-cache/environment-variables) section for more details.
 
 6. Run the project in development mode
 
    `pnpm dev`
+
+### Using a dev container
+
+If you use VS Code, you can skip steps 3 to 5: open the repository and choose **Reopen in Container**. The dev container installs the dependencies, creates a minimal `.env` (local storage, token `changeme`) and installs the Biome extension, which formats on save. Then run `pnpm dev`.
 
 ## Development Workflow
 

@@ -68,9 +68,7 @@ test('Google Cloud Storage', async (t) => {
   const mockedGCSBucket = t.mock.method(
     Storage.prototype,
     'bucket',
-    function (bucket: string) {
-      return createBucketMock(bucket)
-    },
+    (bucket: string) => createBucketMock(bucket),
   )
   /**
    * END MOCKS
@@ -257,9 +255,7 @@ test('Google Cloud Storage ADC', async (t) => {
   const mockedGCSBucket = t.mock.method(
     Storage.prototype,
     'bucket',
-    function (bucket: string) {
-      return createBucketMock(bucket)
-    },
+    (bucket: string) => createBucketMock(bucket),
   )
   /**
    * END MOCKS

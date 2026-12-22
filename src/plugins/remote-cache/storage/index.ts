@@ -1,8 +1,7 @@
 import { randomUUID } from 'node:crypto'
-import { Transform, Writable } from 'node:stream'
+import { posix as posixPath } from 'node:path'
+import { Readable, Transform, type Writable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
-import { posix as posixPath } from 'path'
-import { Readable } from 'stream'
 import { entityTooLarge, notImplemented } from '@hapi/boom'
 import { STORAGE_PROVIDERS } from '../../../env.js'
 import {
@@ -11,15 +10,15 @@ import {
 } from './azure-blob-storage.js'
 import { cleanStaleLocalArtifacts } from './clean-local.js'
 import {
-  type GoogleCloudStorageOptions as GCSOpts,
   createGoogleCloudStorage,
+  type GoogleCloudStorageOptions as GCSOpts,
 } from './google-cloud-storage.js'
 import {
-  type LocalOptions as LocalOpts,
   createLocal,
   getLocalRootPath,
+  type LocalOptions as LocalOpts,
 } from './local.js'
-import { type S3Options as S3Opts, createS3 } from './s3.js'
+import { createS3, type S3Options as S3Opts } from './s3.js'
 
 export interface ArtifactWriteOptions {
   maxBytes?: number
@@ -91,12 +90,12 @@ type ProviderOptions<Provider extends STORAGE_PROVIDERS> =
   Provider extends typeof STORAGE_PROVIDERS.LOCAL
     ? LocalOptions
     : Provider extends typeof STORAGE_PROVIDERS.S3
-    ? S3Options
-    : Provider extends typeof STORAGE_PROVIDERS.AZURE_BLOB_STORAGE
-    ? AzureBlobStorageOptions
-    : Provider extends typeof STORAGE_PROVIDERS.GOOGLE_CLOUD_STORAGE
-    ? GoogleCloudStorageOptions
-    : never
+      ? S3Options
+      : Provider extends typeof STORAGE_PROVIDERS.AZURE_BLOB_STORAGE
+        ? AzureBlobStorageOptions
+        : Provider extends typeof STORAGE_PROVIDERS.GOOGLE_CLOUD_STORAGE
+          ? GoogleCloudStorageOptions
+          : never
 
 /**
  * Raised when an artifact (or its signature tag) genuinely does not exist in

@@ -94,7 +94,7 @@ test('BODY_LIMIT wiring', async (t) => {
         await putChunked(
           port,
           `/v8/artifacts/${artifactId}?team=superteam`,
-          15,
+          TEN_MB + 16 * 1024,
         ),
         413,
       )
@@ -114,7 +114,7 @@ test('BODY_LIMIT wiring', async (t) => {
         await putChunked(
           port,
           `/v8/artifacts/${artifactId}?team=superteam`,
-          15,
+          TEN_MB + 16 * 1024,
         ),
         413,
       )
@@ -157,7 +157,7 @@ test('BODY_LIMIT wiring', async (t) => {
         await putChunked(
           port,
           `/v8/artifacts/${artifactId}?team=superteam`,
-          15,
+          TEN_MB + 16 * 1024,
         ),
         413,
       )
