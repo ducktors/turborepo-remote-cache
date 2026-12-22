@@ -8,6 +8,7 @@ import {
   getStatus,
   headArtifact,
   putArtifact,
+  queryArtifacts,
 } from './routes/index.js'
 import { createLocation } from './storage/index.js'
 import { registerUploadLifecycle } from './upload-lifecycle.js'
@@ -75,6 +76,7 @@ async function turboRemoteCache(
       i.route(getArtifact)
       i.route(headArtifact)
       i.route(putArtifact)
+      i.route(queryArtifacts)
       i.route(artifactsEvents)
       i.route(cleanCache)
     },

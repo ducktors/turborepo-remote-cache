@@ -6,7 +6,8 @@ import {
   type S3ClientConfig,
 } from '@aws-sdk/client-s3'
 import { Upload } from '@aws-sdk/lib-storage'
-import type { StorageProvider } from './index.js'
+import { parseArtifactSize } from './artifact-size.js'
+import { ArtifactNotFoundError, type StorageProvider } from './index.js'
 
 export interface S3Options {
   accessKey?: string
@@ -110,6 +111,19 @@ export function createS3({
         // A real backend failure (throttling, network, 5xx). Propagate it
         // instead of reporting a cache miss, so it surfaces as a 5xx.
         return cb(error as Error)
+      }
+    },
+    getMetadata: async (artifactPath) => {
+      try {
+        const { ContentLength } = await client.send(
+          new HeadObjectCommand({ Bucket: bucket, Key: artifactPath }),
+        )
+        return { size: parseArtifactSize(ContentLength, artifactPath) }
+      } catch (error) {
+        if (isCacheMissError(error)) {
+          throw new ArtifactNotFoundError(artifactPath)
+        }
+        throw error
       }
     },
     createReadStream: (key: string) => {
