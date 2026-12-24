@@ -1,3 +1,10 @@
+## [3.0.8](https://github.com/ducktors/turborepo-remote-cache/compare/v3.0.7...v3.0.8) (2026-12-24)
+
+
+### Bug Fixes
+
+* **docker:** bump node from `0b01959` to `deb5d66` ([24510f2](https://github.com/ducktors/turborepo-remote-cache/commit/24510f23cbcef317fd7ad9fc24c950fb6268fb87))
+
 ## [3.0.7](https://github.com/ducktors/turborepo-remote-cache/compare/v3.0.6...v3.0.7) (2026-12-18)
 
 
