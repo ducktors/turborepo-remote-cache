@@ -15,6 +15,12 @@ has_toc: false
 - [Deploy on GCP Cloud Run](#deploy-on-gcp-cloud-run)
 - [Deploy on Prisma Compute](#deploy-on-prisma-compute)
 - [Remoteless with npx](#deploy-remoteless-with-npx)
+- [Health checks](#health-checks)
+
+## Health checks
+Point load balancers, container orchestrators and uptime monitors at `GET /health`. It is public and returns `{ "status": "ok" }`.
+
+`GET /v8/artifacts/status` follows the Turborepo remote cache spec and requires a Bearer token.
 
 ## Deploy on DigitalOcean
 The server can be easily deployed on DigitalOcean App Services.

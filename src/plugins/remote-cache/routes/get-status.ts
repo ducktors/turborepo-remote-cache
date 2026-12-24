@@ -21,13 +21,8 @@ export const getStatus: RouteOptions<
   schema: statusRouteSchema,
   logLevel: process.env.ENABLE_STATUS_LOG === 'true' ? 'info' : 'silent',
   authorization: 'read',
-  async handler(_req, reply) {
-    reply.send({
-      status: 'enabled',
-      version:
-        process.env.PACKAGE_VERSION ??
-        process.env.npm_package_version ??
-        'unknown',
-    })
+
+  async handler(req, reply) {
+    reply.send({ status: 'enabled' })
   },
 }
