@@ -3,7 +3,8 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
     open-pull-requests-limit: 0
     cooldown:
       default-days: 3
@@ -15,26 +16,32 @@ updates:
       prefix-development: "chore(deps):"
     assignees:
       - "matteovivona"
-    reviewers:
-      - "matteovivona"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
+    groups:
+      weekly-actions:
+        applies-to: version-updates
+        patterns: ["*"]
     cooldown:
       default-days: 3
     commit-message:
       prefix: "chore(actions)"
     assignees:
       - "matteovivona"
-    reviewers:
-      - "matteovivona"
 
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
+    groups:
+      weekly-docker:
+        applies-to: version-updates
+        patterns: ["*"]
     cooldown:
       default-days: 3
     ignore:
@@ -43,6 +50,4 @@ updates:
     commit-message:
       prefix: "fix(docker)"
     assignees:
-      - "matteovivona"
-    reviewers:
       - "matteovivona"
