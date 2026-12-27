@@ -14,6 +14,7 @@ has_toc: false
 - [Deploy on AWS Lambda](#deploy-on-aws-lambda)
 - [Deploy on GCP Cloud Run](#deploy-on-gcp-cloud-run)
 - [Deploy on Prisma Compute](#deploy-on-prisma-compute)
+- [Deploy on a VPS with Docker Compose](#deploy-on-a-vps-with-docker-compose)
 - [Remoteless with npx](#deploy-remoteless-with-npx)
 
 ## Deploy on DigitalOcean
@@ -63,6 +64,13 @@ This server can be deployed to [Prisma Compute](https://www.prisma.io/compute) w
 [guide](https://ducktors.github.io/turborepo-remote-cache/running-in-prisma-compute) on deployment steps.
 
 __Note: Local storage isn't supported for this deployment method.__
+
+## Deploy on a VPS with Docker Compose
+The Docker image also runs on a single server, with the artifacts in a local folder and a reverse proxy for HTTPS. This
+community [guide](https://www.simafri.com/en/guides/self-host-turborepo-remote-cache/) by Simafri covers the compose file, signed
+artifacts, Caddy, the client setup and a daily call to `/v8/clean`.
+
+__Note: set `STORAGE_PATH_USE_TMP_FOLDER=false` and mount the folder of `STORAGE_PATH`, which must belong to user 1001. Otherwise the cache is lost with the container.__
 
 ## Deploy "remoteless" with npx
 If you have Node.js installed, you can run the server simply by typing
