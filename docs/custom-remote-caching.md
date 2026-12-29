@@ -127,3 +127,43 @@ Next, you need to provide a secret key as an environment variable to both your T
 | `TURBO_REMOTE_CACHE_SIGNATURE_KEY` | string | A secret key used to sign and verify remote cache artifacts. Must be the same for the Turborepo client and the cache server. |
 
 **Note:** When signature verification is enabled on the server, artifacts without a valid signature tag will be treated as cache misses. This ensures that only properly signed artifacts can be retrieved from the cache.
+
+## Batch queries
+
+Turborepo 2.11.4 and later can ask for many artifacts in one request
+(`POST /v8/artifacts`). It uses this request for dry runs, for example
+`turbo run build --dry-run=json`. The server answers with the size of each
+artifact in the cache, and with `null` for each artifact that is not:
+
+```sh
+curl -X POST "http://localhost:3000/v8/artifacts?slug=ducktors" \
+  -H "Authorization: Bearer myGeneratedToken" \
+  -H "Content-Type: application/json" \
+  -d '{"hashes": ["af847b221ca15f95", "02e909ab7d820bf2"]}'
+```
+
+```json
+{
+  "af847b221ca15f95": { "size": 1234, "taskDurationMs": 0 },
+  "02e909ab7d820bf2": null
+}
+```
+
+Notes:
+
+- A request can have up to 100 hashes, the number that Turborepo sends. The
+  server returns `400` for more hashes, or if one hash is not valid.
+- `taskDurationMs` is always `0`, because the server does not store the
+  duration of a task. The response has no `tag`, `sha` or `dirtyHash`.
+- The request needs the same permissions as `GET` and `HEAD`, and works when
+  `READ_ONLY` is `true`.
+- When `TURBO_REMOTE_CACHE_SIGNATURE_KEY` is set, an artifact without a
+  signature is `null`, as with `HEAD`.
+- When the storage provider fails, the server returns `500` for the whole
+  request. It does not report the artifacts as missing. Turborepo then tries
+  again, and falls back to one `HEAD` request for each hash. After several
+  failures in a row, Turborepo stops using the remote cache for a short time.
+  With S3, a `403` for the metadata of an object counts as missing, as with
+  `HEAD`.
+- When reads are redirected to `TURBO_CACHE_READ_URL`, the server returns
+  `404`. See [Serving cache reads from a CDN](environment-variables.md#serving-cache-reads-from-a-cdn).

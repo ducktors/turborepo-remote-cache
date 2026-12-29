@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { validateHeaderValue } from 'node:http'
 import { posix as posixPath } from 'node:path'
 import { Readable, Transform, type Writable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
@@ -45,6 +46,9 @@ async function removeQuietly(
 }
 
 const TURBO_CACHE_FOLDER_NAME = 'turborepocache' as const
+
+// A tag travels in an HTTP header, and Node limits all headers to 16 KiB.
+const MAX_TAG_BYTES = 16 * 1024
 const TURBO_CACHE_USE_TMP_FOLDER = true as const
 
 /**
@@ -115,6 +119,11 @@ export interface ArtifactSnapshot {
   open: () => Promise<Readable>
 }
 
+export interface ArtifactMetadata {
+  size: number
+  tag?: string // set only by providers that store the tag with the artifact
+}
+
 // https://github.com/maxogden/abstract-blob-store#api
 export interface StorageProvider {
   artifacts?: {
@@ -134,6 +143,12 @@ export interface StorageProvider {
     artifactPath: string,
     options?: Pick<ArtifactWriteOptions, 'signal'>,
   ) => Writable
+  /**
+   * Reads the artifact size with one metadata request and does not download
+   * the artifact. Rejects with `ArtifactNotFoundError` when the artifact does
+   * not exist; any other rejection is a backend failure.
+   */
+  getMetadata: (artifactPath: string) => Promise<ArtifactMetadata>
   /**
    * Atomically publishes an already-written artifact under its final path.
    *
@@ -236,6 +251,43 @@ export function createLocation<Provider extends STORAGE_PROVIDERS>(
         return snapshot
       }
     : undefined
+
+  async function getCachedArtifactMetadata(
+    artifactId: string,
+    team: string,
+    requireTag: boolean,
+  ): Promise<ArtifactMetadata> {
+    const artifactPath = getArtifactPath(team, artifactId)
+    if (!requireTag) {
+      return location.getMetadata(artifactPath)
+    }
+    // GCS stores the tag with the artifact, so the metadata request alone is
+    // enough. Other providers keep the tag in a separate `.tag` object that
+    // must exist and be readable, as in the HEAD route.
+    if (artifacts) {
+      const metadata = await location.getMetadata(artifactPath)
+      if (!metadata.tag) {
+        throw new ArtifactNotFoundError(artifactPath)
+      }
+      validateHeaderValue('x-artifact-tag', metadata.tag)
+      return metadata
+    }
+    await existsCachedArtifactTag(artifactId, team)
+    const tagPath = getArtifactTagPath(artifactId, team)
+    const chunks: Buffer[] = []
+    let size = 0
+    for await (const chunk of location.createReadStream(tagPath)) {
+      size += chunk.length
+      // Any artifact id can end in `.tag`. A batch reads several tags at the
+      // same time, so do not load a large object into memory.
+      if (size > MAX_TAG_BYTES) {
+        throw new Error(`Artifact tag ${tagPath} is too large`)
+      }
+      chunks.push(chunk)
+    }
+    validateHeaderValue('x-artifact-tag', Buffer.concat(chunks).toString())
+    return location.getMetadata(artifactPath)
+  }
 
   function getArtifactTagPath(artifactId: string, team: string): string {
     return getArtifactPath(team, `${artifactId}.tag`)
@@ -408,6 +460,7 @@ export function createLocation<Provider extends STORAGE_PROVIDERS>(
 
   return {
     getCachedArtifactSnapshot,
+    getCachedArtifactMetadata,
     getCachedArtifact,
     createCachedArtifact,
     existsCachedArtifact,
@@ -424,6 +477,9 @@ declare module 'fastify' {
       getCachedArtifactSnapshot: ReturnType<
         typeof createLocation
       >['getCachedArtifactSnapshot']
+      getCachedArtifactMetadata: ReturnType<
+        typeof createLocation
+      >['getCachedArtifactMetadata']
       existsCachedArtifact: ReturnType<
         typeof createLocation
       >['existsCachedArtifact']

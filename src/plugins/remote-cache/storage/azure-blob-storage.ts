@@ -1,6 +1,7 @@
 import { PassThrough, pipeline, type Readable, Writable } from 'node:stream'
 import { BlobServiceClient } from '@azure/storage-blob'
-import type { StorageProvider } from './index.js'
+import { parseArtifactSize } from './artifact-size.js'
+import { ArtifactNotFoundError, type StorageProvider } from './index.js'
 
 export interface AzureBlobStorageOptions {
   containerName: string
@@ -21,6 +22,21 @@ export function createAzureBlobStorage({
       blobClient.exists().then((exists) => {
         cb(null, exists)
       }, cb)
+    },
+    getMetadata: async (artifactPath) => {
+      try {
+        const { contentLength } = await containerClient
+          .getBlobClient(artifactPath)
+          .getProperties()
+        return { size: parseArtifactSize(contentLength, artifactPath) }
+      } catch (error) {
+        // Azure reports a missing blob as a 404 RestError. Everything else is
+        // a backend failure and must surface as a 5xx.
+        if ((error as { statusCode?: number }).statusCode === 404) {
+          throw new ArtifactNotFoundError(artifactPath)
+        }
+        throw error
+      }
     },
     createReadStream(artifactPath) {
       const blobClient = containerClient.getBlobClient(artifactPath)

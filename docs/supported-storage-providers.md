@@ -67,7 +67,7 @@ GET reads the object's metadata and streams that exact generation. If an
 overwrite removes the selected generation before it can be opened, GET returns
 a cache miss instead of combining a new body with an old tag. Object Versioning
 is not required; enabling it can keep the selected older generation readable.
-HEAD checks the same metadata without downloading the body. Storage failures
+HEAD and batch queries check the same metadata without downloading the body. Storage failures
 other than not-found remain errors, not cache misses.
 
 Existing unsigned objects remain readable when signatures are disabled.

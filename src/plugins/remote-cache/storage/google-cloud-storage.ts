@@ -1,4 +1,5 @@
 import { type File, Storage } from '@google-cloud/storage'
+import { parseArtifactSize } from './artifact-size.js'
 import { ArtifactNotFoundError, type StorageProvider } from './index.js'
 
 export interface GoogleCloudStorageOptions {
@@ -123,6 +124,22 @@ export function createGoogleCloudStorage({
           },
         }
       },
+    },
+    async getMetadata(artifactPath) {
+      const [metadata] = await turboBucket
+        .file(artifactPath)
+        .getMetadata()
+        .catch((error) => {
+          throw storageError(error, artifactPath)
+        })
+      // getSnapshot() needs the generation, so GET and HEAD fail without it.
+      if (!metadata.generation) {
+        throw new Error('GCS artifact metadata is missing its generation')
+      }
+      return {
+        size: parseArtifactSize(metadata.size, artifactPath),
+        tag: metadata.metadata?.['artifact-tag'] as string | undefined,
+      }
     },
     exists: (artifactPath, cb) => {
       turboBucket.file(artifactPath).exists(cb)
