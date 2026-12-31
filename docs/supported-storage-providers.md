@@ -13,6 +13,21 @@ nav_order: 3
 - [x] Azure Blob Storage
 - [x] Minio
 
+## Local filesystem
+
+With `STORAGE_PROVIDER=local` (the default), artifacts go in the system tmp folder and are lost with the container. To keep them, set `STORAGE_PATH_USE_TMP_FOLDER=false` and mount a volume on `STORAGE_PATH`:
+
+```sh
+docker run -p 3000:3000 \
+  -e TURBO_TOKEN=<token> \
+  -e STORAGE_PATH=/turbo-cache \
+  -e STORAGE_PATH_USE_TMP_FOLDER=false \
+  -v turbo-cache-data:/turbo-cache \
+  ducktors/turborepo-remote-cache
+```
+
+The server runs as uid and gid 1001 and must be able to write to `STORAGE_PATH`. The image has a `/turbo-cache` folder with this owner, so an empty named volume mounted there works as is. For a bind mount or another path, set the owner yourself, for example with `chown 1001:1001 <host-path>`. If the folder isn't writable, uploads fail with `412` and the server logs `Artifact write failed` with the code `EACCES`.
+
 ## AWS S3
 
 When using `STORAGE_PROVIDER=s3` (for AWS S3, DigitalOcean Spaces, Minio, etc.), the underlying AWS SDK for JavaScript v3 handles authentication and configuration automatically based on its standard credential provider chain and region discovery:

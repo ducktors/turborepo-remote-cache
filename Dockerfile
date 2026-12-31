@@ -32,6 +32,9 @@ RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack 
       /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
       /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg
 RUN addgroup -g 1001 app && adduser -u 1001 -D -G app -s /bin/false app
+# Mount point for local storage. An empty named volume takes the owner of the
+# folder it is mounted on; without this folder it would belong to root.
+RUN mkdir /turbo-cache && chown app:app /turbo-cache
 WORKDIR /opt/app
 COPY --chown=app:app --from=build /opt/app/dist ./dist
 COPY --chown=app:app --from=build /opt/app/node_modules ./node_modules
