@@ -19,7 +19,7 @@ With `STORAGE_PROVIDER=local` (the default), artifacts go in the system tmp fold
 
 ```sh
 docker run -p 3000:3000 \
-  -e TURBO_TOKEN=<token> \
+  -e TURBO_TOKEN=changeme \
   -e STORAGE_PATH=/turbo-cache \
   -e STORAGE_PATH_USE_TMP_FOLDER=false \
   -v turbo-cache-data:/turbo-cache \
